@@ -1,0 +1,37 @@
+# cpu.py - Vole işlemcisi: yazmaçlar, PC, IR, fetch, decode, execute döngüsü
+
+MAX_STEPS = 1000         #donguyu kontrol
+
+
+class CPU:
+
+    def __init__(self, memory, start_pc=0, float8_handler=None):
+        self.memory = memory
+        self.registers = [0] * 16  # R0 den RF ye (0x00 .. 0xFF)
+        self.pc = start_pc % 256   # program counter
+        self.ir = 0            # instruction register
+        self.step_count = 0        
+        self.halted = False
+        self.stop_reason = None     
+        self.stop_pc = None
+        self.float8 = float8_handler
+        self.trace_entries = []
+
+
+    def fetch(self):
+        adres = self.pc                  # 1) PC'nin şu anki değeri
+        ilk   = self.memory[adres]       # 2) o adresteki bayt
+        ikinci = self.memory[(adres + 1) % 256]      # 3) FFten sonra 00a dönmesi için % 256 kullandım
+        self.ir = ilk * 256 + ikinci               # 4) ikisini birleştir (* 256 +)
+        self.pc = (adres + 2) % 256                 # 5) PC'yi 2 artır (% 256)
+        return adres
+
+    
+    def decode(self, instruction):
+        metin = format(instruction, "04X")     # sayıyı 4 basamaklı yazıya çevirdim
+        op = int(metin[0], 16)
+        r  = int(metin[1], 16)                      
+        s  = int(metin[2], 16)
+        t  = int(metin[3], 16)
+        xy = int(metin[2:4], 16)           # son iki basamak birlikte
+        return op, r, s, t, xy
