@@ -1,5 +1,11 @@
-from memory import create_memory, write_memory, read_memory, display_memory
-
+from memory import (
+    create_memory,
+    write_memory,
+    read_memory,
+    display_memory,
+    read_program_file,
+    parse_program_lines
+)
 memory = create_memory()
 
 assert len(memory) == 256
@@ -27,3 +33,13 @@ write_memory(memory, 256, 50)
 print("All memory tests passed!")
 
 display_memory(memory)
+
+lines = read_program_file("program.txt")
+memory = parse_program_lines(lines)
+
+if memory is None:
+    print("Program contains errors. Memory was not loaded.")
+else:
+    print("Memory address 00:", memory[0])
+    print("Memory address 01:", memory[1])
+    print("Memory address 02:", memory[2])
