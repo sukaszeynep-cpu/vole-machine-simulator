@@ -1,6 +1,6 @@
 
 import sys
-from memory import read_program_file, parse_program_lines
+from memory import read_program_file, load_program_to_memory
 
 
 def main():
@@ -33,7 +33,7 @@ def main():
     if lines is None:
         return
 
-    memory = parse_program_lines(lines)
+    memory = load_program_to_memory(lines)
     if memory is None:
         print("Program contains errors. Memory was not loaded.")
         return

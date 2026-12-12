@@ -29,53 +29,65 @@ def read_program_file(filename):
         print("File not found!")
         return None
 
-def parse_program_lines(lines):
+def load_program_to_memory(lines):
     if lines is None:
         return None
-    
+
     memory = create_memory()
     errors = []
-    for line_number, line in enumerate(lines, start=1):
+    line_number = 0
+
+    for line in lines:
+        line_number = line_number + 1
+
         line = line.strip()
         line = line.split(";")[0].strip()
 
-        if not line or line.startswith(";"):
+        if line == "":
             continue
 
         if ":" not in line:
-            errors.append(f"Line {line_number}: Missing ':'")
+            errors.append("Line " + str(line_number) + ": Missing ':'")
             continue
 
         address_text, value_text = line.split(":", 1)
+
         try:
-            address = int(address_text.strip(), 16)
+            address_text = address_text.strip()
             value = value_text.strip()
 
-            if not (0 <= address <= 255):
+            if len(address_text) != 2:
                 raise ValueError
-            
+
+            address = int(address_text, 16)
+
+            if len(value) != 2 and len(value) != 4:
+                raise ValueError
+
+            int(value, 16)
+
             if len(value) == 4 and address == 255:
                 raise ValueError
 
-            if len(value) not in (2, 4):
-                raise ValueError
-            int(value, 16)
         except ValueError:
-            errors.append(f"Line {line_number}: Invalid address or value")
+            errors.append("Line " + str(line_number) + ": Invalid address or value")
             continue
 
         if len(value) == 4:
             write_memory(memory, address, int(value[:2], 16))
             write_memory(memory, address + 1, int(value[2:], 16))
+
         else:
             write_memory(memory, address, int(value, 16))
 
-    if errors:
+    if len(errors) > 0:
         for error in errors:
             print(error)
+
         return None
 
     return memory
+
 
 
     
