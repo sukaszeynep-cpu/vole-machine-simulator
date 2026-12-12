@@ -35,3 +35,21 @@ class CPU:
         t  = int(metin[3], 16)
         xy = int(metin[2:4], 16)           # son iki basamak birlikte
         return op, r, s, t, xy
+
+    def execute(self, op, r, s, t, xy):
+        R = self.registers                  
+
+        if op == 4:                         # MOVE  40RS
+            R[t] = R[s]
+
+        elif op == 5:                       # ADD 
+            R[r] = (R[s] + R[t]) % 256
+
+        elif op == 7:                       # OR
+            R[r] = R[s] | R[t]
+
+        elif op == 8:                       # AND
+            R[r] = R[s] & R[t]
+
+        elif op == 9:                       # XOR
+            R[r] = R[s] ^ R[t]
