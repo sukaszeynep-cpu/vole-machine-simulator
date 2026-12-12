@@ -1,0 +1,28 @@
+
+ROLE A - TEST 1
+
+Program:
+00: 200A
+02: F001
+04: C000
+
+Expected:
+R0 = 0A
+Output = 0A
+Stop reason = HALT
+
+
+ROLE A - TEST 2
+
+Program:
+00: 201E
+02: 3080
+04: 1080
+06: F001
+08: C000
+
+Expected:
+R0 = 1E
+Memory[80] = 1E
+Output = 1E
+Stop reason = HALT

@@ -1,0 +1,6 @@
+; Role A Test 2 - Store and Output
+00: 201E
+02: 3080
+04: 1080
+06: F001
+08: C000

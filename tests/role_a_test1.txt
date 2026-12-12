@@ -1,0 +1,4 @@
+; Role A Test 1 - Load and Output
+00: 200A
+02: F001
+04: C000

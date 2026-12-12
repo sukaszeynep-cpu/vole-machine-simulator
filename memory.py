@@ -3,10 +3,10 @@ def create_memory():
     return memory
 
 def write_memory(memory, address, value):
-    if 0 <= address < 256:
+    if 0 <= address < 256 and 0 <= value <= 255:
         memory[address] = value
     else:
-        print("Invalid memory address!")
+        print("Invalid memory address or value!")
 
 def read_memory(memory, address):
     if 0 <= address < 256:

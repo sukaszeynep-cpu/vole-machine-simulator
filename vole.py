@@ -17,34 +17,28 @@ def main():
     if "--start" in sys.argv:
         start_index = sys.argv.index("--start")
 
-        if start_index + 1 < len(sys.argv):
-            try:
-                start_address = int(sys.argv[start_index + 1], 16)
-
-                if not (0 <= start_address <= 255):
-                    print("Invalid start address!")
-                    return
-
-            except ValueError:
-                print("Invalid start address!")
-                return
-        else:
+        if start_index + 1 >= len(sys.argv):
             print("Please provide a start address.")
             return
 
-    print("Start address:", start_address)
-    
-    lines = read_program_file(filename)
+        try:
+            start_address = int(sys.argv[start_index + 1], 16)
+            if not 0 <= start_address <= 255:
+                raise ValueError
+        except ValueError:
+            print("Invalid start address!")
+            return
 
+    lines = read_program_file(filename)
     if lines is None:
         return
 
     memory = parse_program_lines(lines)
-
     if memory is None:
         print("Program contains errors. Memory was not loaded.")
         return
 
+    print(f"Start address: {start_address:02X}")
     print("Program loaded successfully!")
 
 
