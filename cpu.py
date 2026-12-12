@@ -16,6 +16,7 @@ class CPU:
         self.stop_pc = None
         self.float8 = float8_handler
         self.trace_entries = []
+        self.overflow = False      # son ADD taşması kontrol
 
 
     def fetch(self):
@@ -37,13 +38,24 @@ class CPU:
         return op, r, s, t, xy
 
     def execute(self, op, r, s, t, xy):
-        R = self.registers                  
+        R = self.registers
+        self.overflow = False      # her komutta önce sıfırla                 
 
         if op == 4:                         # MOVE  40RS
             R[t] = R[s]
 
         elif op == 5:                       # ADD 
-            R[r] = (R[s] + R[t]) % 256
+            a = R[s]
+            b = R[t]
+            sonuc = (a + b) % 256
+            R[r] = sonuc
+
+            a_negatif = a >= 128
+            b_negatif = b >= 128
+            sonuc_negatif = sonuc >= 128
+
+            if a_negatif == b_negatif and sonuc_negatif != a_negatif:
+                self.overflow = True
 
         elif op == 7:                       # OR
             R[r] = R[s] | R[t]
