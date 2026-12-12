@@ -1,0 +1,11 @@
+; Role C Test 1 - Float Add and Truncation
+00: 206A
+02: 2118
+04: 6201
+06: F200
+08: F203
+0A: 23C8
+0C: 6423
+0E: F400
+10: F403
+12: C000

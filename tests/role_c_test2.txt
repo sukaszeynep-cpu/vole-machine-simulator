@@ -1,0 +1,6 @@
+; Role C Test 2 - Float Overflow
+00: 207F
+02: 217F
+04: 6201
+06: F200
+08: C000

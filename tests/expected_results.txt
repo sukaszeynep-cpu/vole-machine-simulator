@@ -26,3 +26,36 @@ R0 = 1E
 Memory[80] = 1E
 Output = 1E
 Stop reason = HALT
+
+ROLE C - TEST 1
+
+Program:
+00: 206A
+02: 2118
+04: 6201
+06: F200
+08: F203
+0A: 23C8
+0C: 6423
+0E: F400
+10: F403
+12: C000
+
+Expected:
+R2 = 6A
+R4 = 5C
+Output = 6A, 2.5, 5C, 1.5
+Stop reason = HALT
+
+ROLE C - TEST 2
+
+Program:
+00: 207F
+02: 217F
+04: 6201
+06: F200
+08: C000
+
+Expected:
+Output = none
+Stop reason = FLOAT OVERFLOW
