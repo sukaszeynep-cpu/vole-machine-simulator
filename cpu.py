@@ -83,3 +83,21 @@ class CPU:
         elif op == 0:                       # geçersiz komut
             self.halted = True
             self.stop_reason = "INVALID INSTRUCTION"
+            
+    def step(self):
+        adres = self.fetch()                              # 1) getir
+        op, r, s, t, xy = self.decode(self.ir)             # 2) çöz
+        self.execute(op, r, s, t, xy)                       # 3) yürüt
+        self.step_count = self.step_count + 1
+        if self.halted:
+            self.stop_pc = adres                        # durduğu komutun adresi
+        return adres
+
+    def run(self):
+        while not self.halted:                             # durmadığı sürece dön
+            if self.step_count >= MAX_STEPS:
+                self.halted = True
+                self.stop_reason = "STEP LIMIT REACHED"
+                self.stop_pc = self.pc
+                break
+            self.step()
