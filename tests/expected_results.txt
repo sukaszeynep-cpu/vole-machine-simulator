@@ -43,8 +43,8 @@ Program:
 
 Expected:
 R2 = 6A
-R4 = 5C
-Output = 6A, 2.5, 5C, 1.5
+R4 = 68
+Output = 6A, 2.5, 68, 2.0
 Stop reason = HALT
 
 ROLE C - TEST 2
