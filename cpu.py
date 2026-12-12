@@ -65,3 +65,21 @@ class CPU:
 
         elif op == 9:                       # XOR
             R[r] = R[s] ^ R[t]
+        elif op == 0xA:                     # ROTATE  AR0X
+            deger = R[r]
+            for i in range(t):
+                en_sag_bit = deger % 2
+                deger = deger // 2 + en_sag_bit * 128
+            R[r] = deger
+
+        elif op == 0xB:                     # JUMP  BRXY : R[r] == R[0] ise XYye atla
+            if R[r] == R[0]:
+                self.pc = xy
+
+        elif op == 0xC:                     # HALT
+            self.halted = True
+            self.stop_reason = "HALT"
+
+        elif op == 0:                       # geçersiz komut
+            self.halted = True
+            self.stop_reason = "INVALID INSTRUCTION"
