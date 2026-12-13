@@ -88,7 +88,32 @@ def load_program_to_memory(lines):
 
     return memory
 
+def load(memory, registers, r, address):
+    registers[r] = read_memory(memory, address)
+def load_immediate(registers, r, value):
+    registers[r] = value
+def store(memory, registers, r, address):
+    write_memory(memory, address, registers[r])
+def indirect_load(memory, registers, r, s):
+    address = registers[s]
+    registers[r] = read_memory(memory, address)
+def indirect_store(memory, registers, r, s):
+    address = registers[s]
+    write_memory(memory, address, registers[r])
+def output(registers, r, mode, float8_handler=None):
+    value = registers[r]
 
+    if mode == 0:
+        print(format(value, "02X"))
 
-    
+    elif mode == 1:
+        if value >= 128:
+            value = value - 256
+        print(value)
+
+    elif mode == 2:
+        print(chr(value))
+
+    elif mode == 3:
+        print(float8_handler.float_to_decimal(value))
            
