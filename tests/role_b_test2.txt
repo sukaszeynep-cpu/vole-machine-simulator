@@ -1,0 +1,10 @@
+; Role B Test 2 - Two's Complement and Overflow
+00: 2090
+02: 2105
+04: 5201
+06: F201
+08: 237F
+0A: 2401
+0C: 5534
+0E: F501
+10: C000
