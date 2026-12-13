@@ -1,5 +1,7 @@
 
 import sys
+import float8
+from cpu import CPU
 from memory import read_program_file, load_program_to_memory
 
 
@@ -41,7 +43,24 @@ def main():
     print(f"Start address: {start_address:02X}")
     print("Program loaded successfully!")
 
+    initial_memory = memory.copy()
+
+    cpu = CPU(memory, start_address, float8)
+    cpu.run()
+
+    print("\nFINAL STATE")
+    print("Stop reason:", cpu.stop_reason)
+    print("Stop PC:", format(cpu.stop_pc, "02X"))
+
+    print("\nREGISTERS:")
+    for i in range(16):
+        print("R" + format(i, "X") + ":", format(cpu.registers[i], "02X"))
+
+    print("\nCHANGED MEMORY:")
+    for i in range(256):
+        if memory[i] != initial_memory[i]:
+            print(format(i, "02X") + ":", format(memory[i], "02X"))
+
 
 if __name__ == "__main__":
     main()
-
