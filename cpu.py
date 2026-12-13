@@ -57,6 +57,13 @@ class CPU:
             if a_negatif == b_negatif and sonuc_negatif != a_negatif:
                 self.overflow = True
 
+        elif op == 6:                       # FLOAT ADD
+            try:
+                R[r] = self.float8.add_float(R[s], R[t])
+            except OverflowError:
+                self.halted = True
+                self.stop_reason = "FLOAT OVERFLOW"
+
         elif op == 7:                       # OR
             R[r] = R[s] | R[t]
 
