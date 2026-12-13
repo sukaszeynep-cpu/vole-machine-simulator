@@ -1,4 +1,10 @@
 ; Role A Test 1 - Load and Output
+Program:
 00: 200A
 02: F001
 04: C000
+
+Expected:
+R0 = 0A
+Output = 10
+Stop reason = HALT
