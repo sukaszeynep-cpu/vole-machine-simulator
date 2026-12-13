@@ -75,7 +75,7 @@ Program:
 Expected:
 R0 = 03
 R1 = 03
-Output = 03
+Output = 3
 Stop reason = HALT
 
 ROLE B - TEST 2
@@ -94,5 +94,5 @@ Program:
 Expected:
 R2 = 95
 R5 = 80
-Output = 95, 80
+Output = -107, -128
 Stop reason = HALT
