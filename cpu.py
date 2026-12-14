@@ -105,10 +105,24 @@ class CPU:
             self.stop_reason = "INVALID INSTRUCTION"
             
     def step(self):
+        eski_reg = self.registers[:]                       
+        eski_mem = self.memory[:]
         adres = self.fetch()                              # 1) getir
         op, r, s, t, xy = self.decode(self.ir)             # 2) çöz
+        komut = self.disassemble(op, r, s, t, xy)            
         self.execute(op, r, s, t, xy)                       # 3) yürüt
         self.step_count = self.step_count + 1
+        etki = ""                                          
+        for i in range(16):
+            if self.registers[i] != eski_reg[i]:
+                etki = etki + self.reg(i) + "=" + format(self.registers[i], "02X") + " "
+        for a in range(256):
+            if self.memory[a] != eski_mem[a]:
+                etki = etki + "[" + format(a, "02X") + "]=" + format(self.memory[a], "02X") + " "
+
+        satir = "  " + format(self.step_count, "4") + " " + format(adres, "02X") + " " + format(self.ir, "04X") + "  " + format(komut, "<23") + etki
+        self.trace_entries.append(satir.rstrip())          
+
         if self.halted:
             self.stop_pc = adres                        # durduğu komutun adresi
         return adres
