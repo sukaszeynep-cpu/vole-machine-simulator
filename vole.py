@@ -1,4 +1,3 @@
-
 import sys
 import float8
 from cpu import CPU
@@ -6,8 +5,6 @@ from memory import read_program_file, load_program_to_memory
 
 
 def main():
-    print("Vole Machine Simulator")
-
     if len(sys.argv) < 2:
         print("Please provide a program file.")
         return
@@ -37,11 +34,7 @@ def main():
 
     memory = load_program_to_memory(lines)
     if memory is None:
-        print("Program contains errors. Memory was not loaded.")
         return
-
-    print(f"Start address: {start_address:02X}")
-    print("Program loaded successfully!")
 
     initial_memory = memory.copy()
 
@@ -50,21 +43,33 @@ def main():
 
     print("OUTPUT:")
     for output_text in cpu.outputs:
-        print(" " + output_text)
+        print("  " + output_text)
+    if trace_enabled:
+        print("TRACE:")
+        print(" STEP PC IR INSTRUCTION           EFFECT")
+        for trace_line in cpu.trace_entries:
+            print(trace_line)
+    
+    print("FINAL STATE:")
+    print(f"{cpu.stop_reason} at PC={cpu.stop_pc:02X} after {cpu.step_count} steps")
 
-    print("\nFINAL STATE")
-    print("Stop reason:", cpu.stop_reason)
-    print("Stop PC:", format(cpu.stop_pc, "02X"))
-
-    print("\nREGISTERS:")
+    registers = []
     for i in range(16):
-        print("R" + format(i, "X") + ":", format(cpu.registers[i], "02X"))
+        registers.append("R" + format(i, "X") + "=" + format(cpu.registers[i], "02X"))
 
-    print("\nCHANGED MEMORY:")
+    print(" ".join(registers[0:8]))
+    print(" ".join(registers[8:16]))
+       
+    changed_memory = []
+
     for i in range(256):
-        if memory[i] != initial_memory[i]:
-            print(format(i, "02X") + ":", format(memory[i], "02X"))
+        if cpu.memory[i] != initial_memory[i]:
+            changed_memory.append("[" + format(i, "02X") + "]=" + format(cpu.memory[i], "02X"))
 
+    if len(changed_memory) > 0:
+        print("Changed memory: " + " ".join(changed_memory))
+    else:
+        print("Changed memory: none")
 
 if __name__ == "__main__":
     main()

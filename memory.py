@@ -1,3 +1,9 @@
+def is_hex(text):
+    for character in text:
+        if character not in "0123456789ABCDEFabcdef":
+            return False
+    return True
+
 def create_memory():
     memory = [0] * 256
     return memory
@@ -28,6 +34,9 @@ def read_program_file(filename):
     except FileNotFoundError:
         print("File not found!")
         return None
+    except UnicodeDecodeError:
+        print("File encoding error!")
+        return None
 
 def load_program_to_memory(lines):
     if lines is None:
@@ -47,43 +56,42 @@ def load_program_to_memory(lines):
             continue
 
         if ":" not in line:
-            errors.append("Line " + str(line_number) + ": Missing ':'")
+            errors.append("Line " + str(line_number) + ": missing ':' in '" + line + "'")
             continue
 
         address_text, value_text = line.split(":", 1)
+        value = value_text.strip()
+        address_text = address_text.strip()
 
-        try:
-            address_text = address_text.strip()
-            value = value_text.strip()
+        if not is_hex(address_text) or not is_hex(value):
+            errors.append("Line " + str(line_number) + ": invalid hex value '" + line + "'")
+            continue
 
-            if len(address_text) != 2:
-                raise ValueError
+        if len(address_text) != 2:
+            errors.append("Line " + str(line_number) + ": invalid address '" + line + "'")
+            continue
 
-            address = int(address_text, 16)
+        if len(value) != 2 and len(value) != 4:
+            errors.append("Line " + str(line_number) + ": invalid value '" + line + "'")
+            continue
 
-            if len(value) != 2 and len(value) != 4:
-                raise ValueError
+        address = int(address_text, 16)
 
-            int(value, 16)
-
-            if len(value) == 4 and address == 255:
-                raise ValueError
-
-        except ValueError:
-            errors.append("Line " + str(line_number) + ": Invalid address or value")
+        if len(value) == 4 and address == 255:
+            errors.append("Line " + str(line_number) + ": address out of range '" + line + "'")
             continue
 
         if len(value) == 4:
             write_memory(memory, address, int(value[:2], 16))
             write_memory(memory, address + 1, int(value[2:], 16))
-
         else:
             write_memory(memory, address, int(value, 16))
 
     if len(errors) > 0:
+        print("LOAD ERRORS:")
         for error in errors:
             print(error)
-
+        print(str(len(errors)) + " error(s) found. Program not run.")
         return None
 
     return memory
