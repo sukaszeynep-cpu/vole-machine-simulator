@@ -121,3 +121,46 @@ class CPU:
                 self.stop_pc = self.pc
                 break
             self.step()
+
+    def reg(self, n):
+        return "R" + format(n, "X")
+
+    def disassemble(self, op, r, s, t, xy):
+        sayi = format(xy, "02X")
+        adr = "[" + sayi + "]"
+        if op == 1:
+            return "LOAD " + self.reg(r) + " <- " + adr
+        elif op == 2:
+            return "LOAD " + self.reg(r) + " <- " + sayi
+        elif op == 3:
+            return "STORE " + adr + " <- " + self.reg(r)
+        elif op == 4:
+            return "MOVE " + self.reg(t) + " <- " + self.reg(s)
+        elif op == 5:
+            return "ADD " + self.reg(r) + " <- " + self.reg(s) + " + " + self.reg(t)
+        elif op == 6:
+            return "FADD " + self.reg(r) + " <- " + self.reg(s) + " + " + self.reg(t)
+        elif op == 7:
+            return "OR " + self.reg(r) + " <- " + self.reg(s) + " OR " + self.reg(t)
+        elif op == 8:
+            return "AND " + self.reg(r) + " <- " + self.reg(s) + " AND " + self.reg(t) 
+        elif op == 9:
+            return "XOR " + self.reg(r) + " <- " + self.reg(s) + " XOR " + self.reg(t)
+        elif op == 0xA:
+            return "ROTATE " + self.reg(r) + " right " + str(t)
+        elif op == 0xB:
+            if r == 0:
+                return "JUMP " + sayi
+            else:
+                return "JUMP " + sayi + " if " + self.reg(r) + " == R0"
+        elif op == 0xC:
+            return "HALT"
+        elif op == 0xD:
+            return "LOAD " + self.reg(r) + " <- [" + self.reg(t) + "]"
+        elif op == 0xE:
+            return "STORE [" + self.reg(t) + "] <- " + self.reg(r)
+        elif op == 0xF:
+            modlar = ["hex", "signed", "char", "float"]
+            return "OUT " + self.reg(r) + " as " + modlar[t]
+        else:
+            return "INVALID"
