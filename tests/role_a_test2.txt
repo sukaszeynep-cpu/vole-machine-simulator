@@ -1,13 +1,13 @@
 ; Role A Test 2 - Store and Output
-Program:
+; Program:
 00: 201E
 02: 3080
 04: 1080
 06: F001
 08: C000
 
-Expected:
-R0 = 1E
-Memory[80] = 1E
-Output = 30
-Stop reason = HALT
+; Expected:
+; R0 = 1E
+; Memory[80] = 1E
+; Output = 30
+; Stop reason = HALT
