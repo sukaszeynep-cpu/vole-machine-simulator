@@ -48,6 +48,10 @@ def main():
     cpu = CPU(memory, start_address, float8)
     cpu.run()
 
+    print("OUTPUT:")
+    for output_text in cpu.outputs:
+        print(" " + output_text)
+
     print("\nFINAL STATE")
     print("Stop reason:", cpu.stop_reason)
     print("Stop PC:", format(cpu.stop_pc, "02X"))

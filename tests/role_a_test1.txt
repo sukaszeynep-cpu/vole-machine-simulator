@@ -8,3 +8,4 @@
 ; R0 = 0A
 ; Output = 10
 ; Stop reason = HALT
+

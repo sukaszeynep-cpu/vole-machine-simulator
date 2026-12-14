@@ -104,16 +104,16 @@ def output(registers, r, mode, float8_handler=None):
     value = registers[r]
 
     if mode == 0:
-        print(format(value, "02X"))
+        return format(value, "02X")
 
     elif mode == 1:
         if value >= 128:
             value = value - 256
-        print(value)
+        return str(value)
 
     elif mode == 2:
-        print(chr(value))
+        return chr(value)
 
     elif mode == 3:
-        print(float8_handler.float_to_decimal(value))
+        return str(float8_handler.float_to_decimal(value))
            
