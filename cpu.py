@@ -17,6 +17,8 @@ class CPU:
         self.float8 = float8_handler
         self.trace_entries = []
         self.overflow = False      # son ADD taşması kontrol
+        self.outputs = []
+        self.son_cikti = None
 
 
     def fetch(self):
@@ -98,13 +100,16 @@ class CPU:
         elif op == 0xE:
             indirect_store(self.memory, R, r, t)
         elif op == 0xF:
-            output(R, r, t, self.float8)
+            yazi = output(R, r, t, self.float8)
+            self.outputs.append(yazi)
+            self.son_cikti = yazi
 
         elif op == 0:                       # geçersiz komut
             self.halted = True
             self.stop_reason = "INVALID INSTRUCTION"
             
     def step(self):
+        self.son_cikti = None
         eski_reg = self.registers[:]                       
         eski_mem = self.memory[:]
         adres = self.fetch()                              # 1) getir
@@ -119,6 +124,10 @@ class CPU:
         for a in range(256):
             if self.memory[a] != eski_mem[a]:
                 etki = etki + "[" + format(a, "02X") + "]=" + format(self.memory[a], "02X") + " "
+        if self.son_cikti is not None:
+            etki = etki + "output: " + self.son_cikti
+        if self.overflow:
+            etki = etki + "overflow"
 
         satir = "  " + format(self.step_count, "4") + " " + format(adres, "02X") + " " + format(self.ir, "04X") + "  " + format(komut, "<23") + etki
         self.trace_entries.append(satir.rstrip())          
