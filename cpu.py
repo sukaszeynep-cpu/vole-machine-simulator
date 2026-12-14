@@ -1,7 +1,7 @@
 # cpu.py - Vole işlemcisi: yazmaçlar, PC, IR, fetch, decode, execute döngüsü
 
 MAX_STEPS = 1000         #donguyu kontrol
-
+from memory import load, load_immediate, store, indirect_load, indirect_store, output
 
 class CPU:
 
@@ -86,6 +86,19 @@ class CPU:
         elif op == 0xC:                     # HALT
             self.halted = True
             self.stop_reason = "HALT"
+
+        elif op == 1:
+            load(self.memory, R, r, xy)
+        elif op == 2:
+            load_immediate(R, r, xy)
+        elif op == 3:
+            store(self.memory, R, r, xy)
+        elif op == 0xD:
+            indirect_load(self.memory, R, r, t)
+        elif op == 0xE:
+            indirect_store(self.memory, R, r, t)
+        elif op == 0xF:
+            output(R, r, t, self.float8)
 
         elif op == 0:                       # geçersiz komut
             self.halted = True
