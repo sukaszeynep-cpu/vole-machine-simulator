@@ -39,6 +39,8 @@ def run_program_files():
     program_files = [
         "tests/role_a_test1.txt",
         "tests/role_a_test2.txt",
+        "tests/role_b_test1.txt",
+        "tests/role_b_test2.txt",
         "tests/role_c_test1.txt",
         "tests/role_c_test2.txt",
     ]
