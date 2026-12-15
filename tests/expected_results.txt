@@ -8,7 +8,7 @@ Program:
 
 Expected:
 R0 = 0A
-Output = 0A
+Output = 10
 Stop reason = HALT
 
 
@@ -24,7 +24,7 @@ Program:
 Expected:
 R0 = 1E
 Memory[80] = 1E
-Output = 1E
+Output = 30
 Stop reason = HALT
 
 ROLE C - TEST 1
